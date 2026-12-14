@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lasermet Office Noticeboard" />
+    <title>Office Noticeboard | Lasermet</title>
+    <style>
+      :root {
+        --ink: #082452;
+        --ink-deep: #041631;
+        --blue: #0054a6;
+        --sky: #27b9e8;
+        --cyan: #00b9e8;
+        --magenta: #df0b70;
+        --red: #ed1b2f;
+        --paper: #f4f8fb;
+        --line: #cdd9e4;
+        --muted: #5c6e84;
+        --white: #ffffff;
+        --shadow: 0 16px 42px rgba(5, 29, 66, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+        line-height: 1.45;
+      }
+
+      .masthead {
+        position: relative;
+        overflow: hidden;
+        padding: 20px clamp(24px, 6vw, 96px) 0;
+        min-height: 286px;
+        color: var(--white);
+        background:
+          radial-gradient(circle at 89% 24%, rgba(39, 185, 232, .4), transparent 17rem),
+          linear-gradient(120deg, #031733 0%, #07346e 60%, #00509c 100%);
+      }
+
+      .masthead::after {
+        content: "";
+        position: absolute;
+        right: -35px;
+        bottom: -53px;
+        width: min(43vw, 510px);
+        height: 145px;
+        transform: skewX(-33deg);
+        border-top: 5px solid var(--cyan);
+        border-bottom: 5px solid var(--magenta);
+        opacity: .95;
+      }
+
+      .topbar, .hero, main, footer { max-width: 1250px; margin: 0 auto; }
+
+      .topbar {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, .25);
+      }
+
+      .brand {
+        display: inline-flex;
+        flex-direction: column;
+        line-height: .86;
+        text-decoration: none;
+        color: white;
+      }
+
+      .brand-name {
+        font-family: Arial, sans-serif;
+        font-size: clamp(30px, 4vw, 43px);
+        font-weight: 800;
+        font-style: italic;
+        letter-spacing: -2.5px;
+      }
+
+      .brand-line {
+        width: 100%;
+        height: 4px;
+        margin: 5px 0 3px;
+        background: linear-gradient(90deg, var(--magenta) 0 48%, var(--cyan) 48% 100%);
+      }
+
+      .brand-tagline {
+        align-self: flex-end;
+        font-family: Arial, sans-serif;
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: .35px;
+        text-transform: lowercase;
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #d6f6ff;
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #43e4a3;
+        box-shadow: 0 0 0 4px rgba(67, 228, 163, .16);
+      }
+
+      .hero {
+        position: relative;
+        z-index: 1;
+        padding-top: clamp(33px, 5vw, 59px);
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #82e8ff;
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2.1px;
+        text-transform: uppercase;
+      }
+
+      h1, h2, h3, p { margin-top: 0; }
+
+      h1 {
+        max-width: 720px;
+        margin-bottom: 12px;
+        font-family: Arial, sans-serif;
+        font-size: clamp(37px, 6vw, 67px);
+        line-height: .98;
+        letter-spacing: -2.8px;
+      }
+
+      .hero p:last-child {
+        max-width: 530px;
+        margin-bottom: 0;
+        color: #d8e8fa;
+        font-size: 17px;
+      }
+
+      main {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 1.52fr) minmax(280px, .88fr);
+        gap: 28px;
+        padding: 28px clamp(24px, 6vw, 96px) 60px;
+      }
+
+      .panel {
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+
+      .announcements {
+        grid-row: span 2;
+        padding: clamp(24px, 4vw, 42px);
+        border-top: 7px solid var(--blue);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      h2 {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        font-size: 25px;
+        letter-spacing: -.9px;
+      }
+
+      .section-kicker {
+        color: var(--blue);
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+      }
+
+      .notice-list { display: grid; gap: 0; }
+
+      .priority-frame {
+        display: block;
+        width: 100%;
+        height: 117px;
+        margin: 0 0 27px;
+        border: 0;
+      }
+
+      .notice {
+        position: relative;
+        padding: 0 0 22px 22px;
+        border-left: 2px solid #dce7ef;
+      }
+
+      .notice + .notice { padding-top: 22px; }
+
+      .notice::before {
+        content: "";
+        position: absolute;
+        left: -7px;
+        top: 3px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 0 4px #e7faff;
+      }
+
+      .notice.urgent::before { background: var(--red); box-shadow: 0 0 0 4px #ffedf0; }
+      .notice:last-child { padding-bottom: 0; }
+
+      .label {
+        display: inline-block;
+        margin-bottom: 7px;
+        padding: 4px 7px;
+        color: var(--white);
+        background: var(--blue);
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .9px;
+        text-transform: uppercase;
+      }
+
+      .urgent .label { background: var(--red); }
+
+      h3 {
+        margin-bottom: 7px;
+        font-family: Arial, sans-serif;
+        font-size: 19px;
+        line-height: 1.16;
+        letter-spacing: -.45px;
+      }
+
+      .notice p { margin-bottom: 0; color: var(--muted); font-size: 15px; }
+      .notice strong { color: var(--ink); }
+
+      .dates {
+        padding: 28px 29px 26px;
+        border-top: 7px solid var(--cyan);
+      }
+
+      .date-list { display: grid; gap: 17px; }
+
+      .date-item {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 13px;
+        align-items: center;
+      }
+
+      .date-block {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        color: var(--white);
+        background: var(--ink);
+        font-family: Arial, sans-serif;
+        text-align: center;
+      }
+
+      .date-block b { display: block; font-size: 21px; line-height: .9; }
+      .date-block span { font-size: 9px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+
+      .date-detail b { display: block; margin-bottom: 2px; font-family: Arial, sans-serif; font-size: 14px; }
+      .date-detail span { color: var(--muted); font-family: Arial, sans-serif; font-size: 12px; }
+
+      .updates {
+        padding: 28px 29px 26px;
+        border-top: 7px solid var(--magenta);
+      }
+
+      .updates .section-heading { margin-bottom: 18px; }
+
+      .department { padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .department:first-of-type { padding-top: 0; }
+      .department:last-child { padding-bottom: 0; border-bottom: 0; }
+      .department-name { margin-bottom: 4px; color: var(--blue); font-family: Arial, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+      .department p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 22px;
+        padding: 0 clamp(24px, 6vw, 96px) 31px;
+        color: #64758a;
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+      }
+
+      footer span:last-child { text-align: right; }
+
+      @media (max-width: 820px) {
+        .masthead { min-height: 252px; }
+        main { grid-template-columns: 1fr; }
+        .announcements { grid-row: auto; }
+        footer { padding-top: 2px; }
+      }
+
+      @media (max-width: 500px) {
+        .masthead { padding-inline: 22px; }
+        .topbar { align-items: flex-start; }
+        .status { padding-top: 8px; font-size: 9px; }
+        main { padding-inline: 17px; gap: 18px; }
+        .announcements, .dates, .updates { padding: 23px 20px; }
+        .section-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
+        footer { flex-direction: column; padding-inline: 22px; gap: 5px; }
+        footer span:last-child { text-align: left; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="topbar">
+        <a class="brand" href="#top" aria-label="Lasermet Office Noticeboard">
+          <span class="brand-name">lasermet</span>
+          <span class="brand-line" aria-hidden="true"></span>
+          <span class="brand-tagline">laser safety solutions</span>
+        </a>
+        <div class="status"><span class="status-dot"></span>Office operations</div>
+      </div>
+      <div class="hero" id="top">
+        <p class="eyebrow">Internal communications</p>
+        <h1>Office<br />Noticeboard</h1>
+        <p>Key updates, shared dates and team news for the week ahead.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel announcements" aria-labelledby="announcements-title">
+        <div class="section-heading">
+          <h2 id="announcements-title">Announcements</h2>
+          <span class="section-kicker">Latest information</span>
+        </div>
+        <iframe
+          class="priority-frame"
+          title="Top week's priority"
+          src="./src/TOp%20weeks%20priority.html"
+        ></iframe>
+        <div class="notice-list">
+          <article class="notice urgent">
+            <span class="label">Action required</span>
+            <h3>Expense claims close this Friday</h3>
+            <p>Please submit December expense claims by <strong>Friday, 15 January</strong> so Finance can complete the month-end reconciliation.</p>
+          </article>
+          <article class="notice">
+            <span class="label">Office update</span>
+            <h3>South meeting room refresh</h3>
+            <p>Atlas is receiving new hybrid-call equipment on Tuesday morning. Please use the Workshop room for bookings until 12:00.</p>
+          </article>
+          <article class="notice">
+            <span class="label">Training</span>
+            <h3>Laser safety refresher sessions open</h3>
+            <p>Thirty-minute online refresher sessions are now available for booking. Choose a February slot through the Learning Hub.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel dates" aria-labelledby="dates-title">
+        <div class="section-heading">
+          <h2 id="dates-title">Upcoming Dates</h2>
+          <span class="section-kicker">January 2027</span>
+        </div>
+        <div class="date-list">
+          <div class="date-item">
+            <div class="date-block"><b>12</b><span>Tue</span></div>
+            <div class="date-detail"><b>Atlas room works</b><span>08:00–12:00 · South wing</span></div>
+          </div>
+          <div class="date-item">
+            <div class="date-block"><b>14</b><span>Thu</span></div>
+            <div class="date-detail"><b>Expense claim deadline</b><span>Submit by 17:00 · Finance</span></div>
+          </div>
+          <div class="date-item">
+            <div class="date-block"><b>19</b><span>Tue</span></div>
+            <div class="date-detail"><b>All-hands briefing</b><span>10:30 · Main studio + Teams</span></div>
+          </div>
+          <div class="date-item">
+            <div class="date-block"><b>28</b><span>Thu</span></div>
+            <div class="date-detail"><b>Wellbeing walk</b><span>12:30 · Meet at reception</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel updates" aria-labelledby="updates-title">
+        <div class="section-heading">
+          <h2 id="updates-title">Department Updates</h2>
+          <span class="section-kicker">In focus</span>
+        </div>
+        <article class="department">
+          <div class="department-name">Engineering</div>
+          <p>Bench three is back in service after the calibration programme; booking slots resume from Wednesday.</p>
+        </article>
+        <article class="department">
+          <div class="department-name">Customer Support</div>
+          <p>The new installation handover checklist is live. Use version 3.2 for all projects starting this month.</p>
+        </article>
+        <article class="department">
+          <div class="department-name">People Team</div>
+          <p>Welcome lunches for new starters will run on the first Thursday of every month from February.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>LASERMET INTERNAL · FOR OFFICE USE</span>
+      <span>Updated 08 January 2027 · Questions? Speak to the Office Team</span>
+    </footer>
+  </body>
+</html>

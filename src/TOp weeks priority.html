@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top Week's Priority</title>
+    <style>
+      :root {
+        --blue: #0054a6;
+        --cyan: #00b9e8;
+        --magenta: #df0b70;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      .weekly-priority {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 16px;
+        align-items: center;
+        max-width: 720px;
+        padding: 18px;
+        color: #fff;
+        background: linear-gradient(120deg, #073d7d, var(--blue));
+      }
+
+      .weekly-priority::after {
+        content: "";
+        position: absolute;
+        top: -24px;
+        right: 19px;
+        width: 70px;
+        height: 128px;
+        transform: rotate(35deg);
+        border-left: 4px solid var(--cyan);
+        border-right: 4px solid var(--magenta);
+      }
+
+      .priority-mark {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 49px;
+        height: 49px;
+        border: 1px solid rgba(255, 255, 255, .5);
+        color: #8cecff;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        line-height: 1.2;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .priority-content { position: relative; z-index: 1; }
+      .priority-content span { display: block; margin-bottom: 3px; color: #9feeff; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+      .priority-content strong { display: block; font-size: 17px; line-height: 1.2; }
+      .priority-content p { margin: 4px 0 0; color: #d9efff; font-family: "Arial Narrow", Arial, sans-serif; font-size: 13px; line-height: 1.4; }
+    </style>
+  </head>
+  <body>
+    <aside class="weekly-priority" aria-label="Top week's priority">
+      <div class="priority-mark">Week<br />32</div>
+      <div class="priority-content">
+        <span>Top week's priority</span>
+        <strong>Complete the South Wing safety walk-through.</strong>
+        <p>All team leads: confirm actions and ownership before Tuesday's all-hands briefing.</p>
+      </div>
+    </aside>
+  </body>
+</html>
